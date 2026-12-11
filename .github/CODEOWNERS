@@ -1,0 +1,4 @@
+# CODEOWNERS: pemilik default semua file.
+# Branch protection meminta 1 approval; CODEOWNERS memastikan reviewer yang
+# ditunjuk memang pemelihara repo, bukan akun acak.
+* @mzidanrifqirtkj

@@ -1,0 +1,6 @@
+-- V1: baseline Flyway.
+--
+-- Sengaja tidak membuat tabel apa pun. Skema bisnis baru ditulis pada Fase 1
+-- (schools, users) setelah desain data disetujui, agar tidak ada tabel yang
+-- dikarang lebih awal lalu harus diubah. Migrasi ini hanya menandai bahwa
+-- Flyway sudah terpasang dan akan menjadi titik awal riwayat skema.
