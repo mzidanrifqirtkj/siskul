@@ -19,14 +19,17 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
+          # Sejak v6.3 problem matcher opt-in; aktifkan agar error compile
+          # tampil sebagai anotasi di diff PR, bukan hanya di log.
+          problem-matcher: true
 
       # spotless:check ikut terikat ke verify, jadi build gagal bila format tidak rapi.
       - name: Verify
