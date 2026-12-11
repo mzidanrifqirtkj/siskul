@@ -9,19 +9,17 @@ Diatur lewat GitHub REST API (`PUT /repos/{owner}/{repo}/branches/main/protectio
 
 - Wajib pull request sebelum merge.
 - Wajib 1 approval.
+- Wajib status check CI `Backend (build, test, format)` hijau.
+- Wajib branch up-to-date dengan `main` sebelum merge (`strict`).
 - Review yang basi dibatalkan (`dismiss_stale_reviews`).
 - Semua komentar review harus selesai (`required_conversation_resolution`).
 - Admin juga terikat (`enforce_admins`).
 - Force-push dilarang.
 - Penghapusan branch dilarang.
 
-## Belum aktif
+## Cara mengubah
 
-- **Wajib status check CI**: belum bisa dipasang karena workflow CI belum pernah
-  menghasilkan check. GitHub menolak mendaftarkan check yang belum ada.
-- **Wajib branch up-to-date** (`strict`): ikut dipasang bersama status check.
-
-## Cara mengaktifkan setelah CI pertama hijau
+Perintah yang dipakai untuk memasang konfigurasi di atas:
 
 ```bash
 gh api -X PUT repos/mzidanrifqirtkj/siskul/branches/main/protection --input - <<'EOF'
