@@ -17,10 +17,10 @@ Tujuan ganda:
 
 | Lapisan | Pilihan |
 |---|---|
-| Backend | Java 21, Spring Boot 3.x, Spring Web, Spring Data JPA, Spring Security (JWT), Bean Validation |
+| Backend | Java 21, Spring Boot 4.2.x, Spring Web, Spring Data JPA, Spring Security (JWT), Bean Validation |
+| Dokumentasi API | springdoc-openapi **3.x** (wajib 3.x untuk Boot 4; 2.x hanya untuk Boot 3) |
 | Database | PostgreSQL, migrasi dengan Flyway |
 | Cache/antrean | Redis (tambah saat dibutuhkan, bukan di fase awal) |
-| Dokumentasi API | springdoc-openapi (Swagger UI) |
 | Frontend | React + TypeScript + Vite, React Router, TanStack Query, komponen UI (shadcn/ui atau MUI) |
 | Editor teks | TipTap (untuk template dokumen) |
 | PDF | HTML ke PDF (OpenHTMLToPDF) |
