@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Batalkan run lama bila ada push baru di PR yang sama.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (build, test, format)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          # Sejak v6.3 problem matcher opt-in; aktifkan agar error compile
+          # tampil sebagai anotasi di diff PR, bukan hanya di log.
+          problem-matcher: true
+
+      # spotless:check ikut terikat ke verify, jadi build gagal bila format tidak rapi.
+      - name: Verify
+        run: ./mvnw -B verify
