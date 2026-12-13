@@ -10,11 +10,18 @@ spring:
     hibernate:
       # Skema hanya dikelola Flyway; validate menolak entity yang tidak cocok dengan migrasi.
       ddl-auto: validate
+    properties:
+      # Resolver tenant Hibernate: semua query bertenant difilter otomatis.
+      hibernate.tenant_identifier_resolver: id.sch.siskul.tenant.CurrentTenantResolver
   flyway:
     enabled: true
     locations: classpath:db/migration
   jackson:
     time-zone: Asia/Jakarta
+  mvc:
+    problemdetails:
+      # Error default memakai RFC 9457, sesuai spec bagian 3.
+      enabled: true
 
 server:
   port: ${SERVER_PORT:8080}
