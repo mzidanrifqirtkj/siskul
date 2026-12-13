@@ -1,5 +1,6 @@
 package id.sch.siskul.auth;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -27,16 +28,27 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
   private final AuthService authService;
+  private final LoginRateLimiter rateLimiter;
 
-  public AuthController(AuthService authService) {
+  public AuthController(AuthService authService, LoginRateLimiter rateLimiter) {
     this.authService = authService;
+    this.rateLimiter = rateLimiter;
   }
 
   @PostMapping("/login")
-  public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
-    return ResponseEntity.ok(
-        TokenResponse.from(
-            authService.login(request.schoolCode(), request.email(), request.password())));
+  public ResponseEntity<?> login(
+      @Valid @RequestBody LoginRequest request, HttpServletRequest httpRequest) {
+    String ip = httpRequest.getRemoteAddr();
+    if (!rateLimiter.tryAcquire(ip, request.schoolCode(), request.email())) {
+      return ResponseEntity.status(429)
+          .header("Retry-After", "900")
+          .body(problem(429, "Terlalu banyak percobaan login", "Coba lagi nanti."));
+    }
+
+    AuthService.AuthResult result =
+        authService.login(request.schoolCode(), request.email(), request.password());
+    rateLimiter.reset(ip, request.schoolCode(), request.email());
+    return ResponseEntity.ok(TokenResponse.from(result));
   }
 
   @PostMapping("/refresh")

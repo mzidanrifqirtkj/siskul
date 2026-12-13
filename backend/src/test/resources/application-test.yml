@@ -10,3 +10,14 @@ siskul:
       secret: test-only-secret-key-for-jwt-32bytes!
     access-token-ttl: PT15M
     refresh-token-ttl: P30D
+    rate-limit:
+      per-account: 5
+      per-account-window: PT15M
+      per-school: 300
+      per-school-window: PT15M
+  bootstrap:
+    school-code: test-school
+    school-name: Sekolah Uji
+    admin-email: admin@test.local
+    admin-password: ''
+    admin-name: Admin Uji

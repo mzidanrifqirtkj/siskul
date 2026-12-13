@@ -33,6 +33,19 @@ siskul:
       secret: ${SISKUL_JWT_SECRET:}
     access-token-ttl: PT15M
     refresh-token-ttl: P30D
+    rate-limit:
+      # Batas ketat per akun; batas sekolah jauh lebih longgar agar satu IP
+      # bersama (lab/wifi sekolah) tidak mengunci seluruh sekolah.
+      per-account: 5
+      per-account-window: PT15M
+      per-school: 300
+      per-school-window: PT15M
+  bootstrap:
+    school-code: ${SISKUL_BOOTSTRAP_SCHOOL_CODE:tk-pgri-muntilan}
+    school-name: ${SISKUL_BOOTSTRAP_SCHOOL_NAME:TK PGRI Muntilan}
+    admin-email: ${SISKUL_BOOTSTRAP_ADMIN_EMAIL:admin@tk-pgri-muntilan.test}
+    admin-password: ${SISKUL_BOOTSTRAP_ADMIN_PASSWORD:}
+    admin-name: ${SISKUL_BOOTSTRAP_ADMIN_NAME:Administrator Sekolah}
 
 springdoc:
   api-docs:
