@@ -27,6 +27,11 @@ services:
       DB_USER: ${DB_USER:-siskul}
       DB_PASSWORD: ${DB_PASSWORD:-siskul}
       TZ: Asia/Jakarta
+      # Wajib diisi; tanpa secret backend menolak start (minimal 32 byte).
+      SISKUL_JWT_SECRET: ${SISKUL_JWT_SECRET:?SISKUL_JWT_SECRET wajib diisi}
+      SISKUL_BOOTSTRAP_ADMIN_PASSWORD: ${SISKUL_BOOTSTRAP_ADMIN_PASSWORD:-}
+      SISKUL_BOOTSTRAP_ADMIN_EMAIL: ${SISKUL_BOOTSTRAP_ADMIN_EMAIL:-admin@tk-pgri-muntilan.test}
+      SISKUL_BOOTSTRAP_SCHOOL_CODE: ${SISKUL_BOOTSTRAP_SCHOOL_CODE:-tk-pgri-muntilan}
     ports:
       - "8080:8080"
 
