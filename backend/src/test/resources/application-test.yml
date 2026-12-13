@@ -3,3 +3,9 @@ spring:
     hibernate:
       ddl-auto: validate
 
+siskul:
+  auth:
+    jwt:
+      # Kunci khusus test, bukan rahasia produksi. 32 byte agar lolos validasi.
+      secret: test-only-secret-key-for-jwt-32bytes!
+    access-token-ttl: PT15M
